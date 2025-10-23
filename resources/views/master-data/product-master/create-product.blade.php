@@ -38,6 +38,7 @@
                                     <option value="pcs">Pieces
                                         (pcs)</option>
                                     <option value="box">Box</option>
+                                    <option value="Fadilah">Fadilah</option>
                                 </select>
                             </div>
                             <div class="form-group">
@@ -81,6 +82,14 @@
                                 focus:outline-none focus:ring-2 focus:ring-offset-2
                                 focus:ring-indigo-500">Submit</button>
                         </form>
+                        @if (session('success'))
+                            <script>
+                                // Redirect otomatis ke halaman index-product setelah 1 detik
+                                setTimeout(function() {
+                                    window.location.href = "{{ route('product-index') }}";
+                                }, 1000);
+                            </script>
+                        @endif
                     </div>
                     @vite('resources/js/app.js') <!-- Include Vite's JS assets -->
                 </div>

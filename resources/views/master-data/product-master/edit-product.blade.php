@@ -82,6 +82,15 @@
                                     Product</button>
                             </div>
                         </form>
+                        @if (session('success'))
+                            <script>
+                                // Redirect otomatis ke halaman index-product setelah 1 detik
+                                setTimeout(function() {
+                                    window.location.href = "{{ route('product-index') }}";
+                                }, 1000);
+                            </script>
+                        @endif
+
                     </div>
                 </div>
             </div>

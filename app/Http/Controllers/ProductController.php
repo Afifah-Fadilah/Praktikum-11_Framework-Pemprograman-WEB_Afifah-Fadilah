@@ -10,14 +10,42 @@ class ProductController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        //mengambil data dari database melalui model product
-        //fungsi all() sama seperti SELECT * FROM
-        $data = Product::all();
-        return view("master-data.product-master.index-product", compact('data'));
-    }
+        $query = Product::query();
 
+        // Pencarian
+        if ($request->has('search') && $request->search != '') {
+            $search = $request->search;
+            $query->where('product_name', 'like', '%' . $search . '%');
+        }
+
+        // Sorting
+        $sortColumn = $request->get('sort_column');
+        $sortDirection = $request->get('sort_direction', 'asc');
+
+        $allowedColumns = ['id', 'product_name', 'unit', 'type', 'information', 'qty', 'producer', 'created_at'];
+
+        if ($sortColumn && in_array($sortColumn, $allowedColumns)) {
+            if (!in_array($sortDirection, ['asc', 'desc'])) {
+                $sortDirection = 'asc';
+            }
+
+            // Khusus qty, urut numerik
+            if ($sortColumn === 'qty') {
+                $query->orderByRaw('CAST(qty AS UNSIGNED) ' . $sortDirection);
+            } else {
+                $query->orderBy($sortColumn, $sortDirection);
+            }
+        } else {
+            // Default urut berdasarkan id
+            $query->orderBy('id', 'asc');
+        }
+
+        $data = $query->paginate(6)->appends($request->query());
+
+        return view('master-data.product-master.index-product', compact('data', 'sortColumn', 'sortDirection'));
+    }
     /**
      * Show the form for creating a new resource.
      */
@@ -51,7 +79,8 @@ class ProductController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $product = Product::findOrFail($id);
+        return view("master-data.product-master.detail-product", compact('product'));
     }
 
     /**
@@ -97,6 +126,15 @@ class ProductController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        
+
+
+        //menggunakan id
+        $product = Product::find($id);
+        if ($product) {
+            $product->delete();
+            return redirect()->back()->with('success', 'Product berhasil di hapus');
+        }
+        return redirect()->back()->with('error', 'Product tidak ditemukan');
     }
 }
