@@ -4,6 +4,8 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Middleware\RoleCheck;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProductController;
+use Maatwebsite\Excel\Facades\Excel;
+use App\Exports\ProductsExport;
 
 Route::get('/product', [ProductController::class, 'index'])->name('product-index');
 Route::get('/product/create', [ProductController::class,'create'])->name("product-create");
@@ -12,7 +14,7 @@ Route::get('/product{id}', [ProductController::class, 'show'])->name("product-de
 Route::get('/product{id}/edit', [ProductController::class, 'edit'])->name("product-edit");
 Route::put('/product{id}', [ProductController::class, 'update'])->name("product-update");
 Route::delete('/product/{id}', [ProductController::class, 'destroy'])->name('product-deleted');
-
+Route::get('/product/export/excel', [ProductController::class, 'exportExcel'])->name('product-export-excel');
 
 Route::get('/', function () {
     return view('welcome');
