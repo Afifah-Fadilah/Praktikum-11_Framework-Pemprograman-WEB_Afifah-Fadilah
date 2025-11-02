@@ -143,4 +143,12 @@ class ProductController extends Controller
     public function exportExcel() {
         return Excel::download(new ProductsExport, 'product.xlsx');
     }
+
+    public function exportPDF() {
+        return ProductsExport::exportToPDF();
+    }
+
+    public function exportJPG() {
+        return ProductsExport::exportToJPG();
+    }
 }

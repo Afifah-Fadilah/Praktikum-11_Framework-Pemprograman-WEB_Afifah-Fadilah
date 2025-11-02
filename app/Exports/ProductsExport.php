@@ -7,6 +7,9 @@ use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithEvents;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Events\AfterSheet;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Spatie\Browsershot\Browsershot;
+use Illuminate\Support\Facades\File;
 
 class ProductsExport implements FromCollection, WithHeadings, WithEvents
 {
@@ -59,7 +62,7 @@ class ProductsExport implements FromCollection, WithHeadings, WithEvents
                 // Style untuk header kolom 
                 $style = $sheet->getStyle('A3:I3');
                 $style->getFont()->setBold(true);
-                $style->getAlignment()->setHorizontal('center');
+                $style->getAlignment()->setHorizontal(horizontalAlignment: 'center');
                 $style->getFill()
                     ->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)
                     ->getStartColor()->setRGB('ADD8E6');
@@ -67,4 +70,33 @@ class ProductsExport implements FromCollection, WithHeadings, WithEvents
             },
         ];
     }
+    public static function exportToPDF()
+    {
+        $products = Product::all();
+
+        $pdf = Pdf::loadView('products-export', compact('products'))
+            ->setPaper('a4', 'landscape');
+
+        return $pdf->download('products.pdf');
+    }
+        public static function exportToJPG()
+    {
+        $products = Product::all();
+
+        $html = view('products-export', compact('products'))
+            ->with('isJPG', true)
+            ->render();
+
+        $jpgPath = public_path('products.jpg');
+
+            // Screenshot view menjadi gambar JPG
+        Browsershot::html($html)
+            ->windowSize(1920, 1080)
+            ->timeout(120)
+            ->save($jpgPath);
+
+        return response()->download($jpgPath)->deleteFileAfterSend(true);
+
+    }
+    
 }

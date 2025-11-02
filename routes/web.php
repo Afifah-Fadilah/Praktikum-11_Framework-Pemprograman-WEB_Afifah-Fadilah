@@ -15,6 +15,8 @@ Route::get('/product{id}/edit', [ProductController::class, 'edit'])->name("produ
 Route::put('/product{id}', [ProductController::class, 'update'])->name("product-update");
 Route::delete('/product/{id}', [ProductController::class, 'destroy'])->name('product-deleted');
 Route::get('/product/export/excel', [ProductController::class, 'exportExcel'])->name('product-export-excel');
+Route::get('/product/export/pdf', [ProductController::class, 'exportPDF'])->name('product-export-pdf');
+Route::get('/products/export/jpg', [ProductController::class, 'exportJPG'])->name('product-export-jpg');
 
 Route::get('/', function () {
     return view('welcome');
