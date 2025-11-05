@@ -78,8 +78,12 @@
                                             class="rounded border border-gray-300 text-xs pl-4 pr-6 py-1 focus:outline-none focus:ring-1.5 focus:ring-green-400 
                                                     bg-white cursor-pointer appearance-none [&::-ms-expand]:hidden">
                                             <option value="">⇅</option>
-                                            <option value="asc" {{ $sortColumn === 'product_name' && $sortDirection === 'asc' ? 'selected' : '' }}>↑</option>
-                                            <option value="desc" {{ $sortColumn === 'product_name' && $sortDirection === 'desc' ? 'selected' : '' }}>↓</option>
+                                            <option value="asc"
+                                                {{ $sortColumn === 'product_name' && $sortDirection === 'asc' ? 'selected' : '' }}>
+                                                ↑</option>
+                                            <option value="desc"
+                                                {{ $sortColumn === 'product_name' && $sortDirection === 'desc' ? 'selected' : '' }}>
+                                                ↓</option>
                                         </select>
                                     </div>
                                 </form>
@@ -103,8 +107,12 @@
                                             class="rounded border border-gray-300 text-xs pl-4 pr-6 py-1 focus:outline-none focus:ring-1.5 focus:ring-green-400 
                                                     bg-white cursor-pointer appearance-none [&::-ms-expand]:hidden">
                                             <option value="">⇅</option>
-                                            <option value="asc" {{ $sortColumn === 'unit' && $sortDirection === 'asc' ? 'selected' : '' }}>↑</option>
-                                            <option value="desc" {{ $sortColumn === 'unit' && $sortDirection === 'desc' ? 'selected' : '' }}>↓</option>
+                                            <option value="asc"
+                                                {{ $sortColumn === 'unit' && $sortDirection === 'asc' ? 'selected' : '' }}>
+                                                ↑</option>
+                                            <option value="desc"
+                                                {{ $sortColumn === 'unit' && $sortDirection === 'desc' ? 'selected' : '' }}>
+                                                ↓</option>
                                         </select>
                                     </div>
                                 </form>
@@ -128,8 +136,12 @@
                                             class="rounded border border-gray-300 text-xs pl-4 pr-6 py-1 focus:outline-none focus:ring-1.5 focus:ring-green-400 
                                                     bg-white cursor-pointer appearance-none [&::-ms-expand]:hidden">
                                             <option value="">⇅</option>
-                                            <option value="asc" {{ $sortColumn === 'type' && $sortDirection === 'asc' ? 'selected' : '' }}>↑</option>
-                                            <option value="desc" {{ $sortColumn === 'type' && $sortDirection === 'desc' ? 'selected' : '' }}>↓</option>
+                                            <option value="asc"
+                                                {{ $sortColumn === 'type' && $sortDirection === 'asc' ? 'selected' : '' }}>
+                                                ↑</option>
+                                            <option value="desc"
+                                                {{ $sortColumn === 'type' && $sortDirection === 'desc' ? 'selected' : '' }}>
+                                                ↓</option>
                                         </select>
                                     </div>
                                 </form>
@@ -153,8 +165,12 @@
                                             class="rounded border border-gray-300 text-xs pl-4 pr-6 py-1 focus:outline-none focus:ring-1.5 focus:ring-green-400 
                                             bg-white cursor-pointer appearance-none [&::-ms-expand]:hidden">
                                             <option value="">⇅</option>
-                                            <option value="asc" {{ $sortColumn === 'information' && $sortDirection === 'asc' ? 'selected' : '' }}>↑</option>
-                                            <option value="desc" {{ $sortColumn === 'information' && $sortDirection === 'desc' ? 'selected' : '' }}>↓</option>
+                                            <option value="asc"
+                                                {{ $sortColumn === 'information' && $sortDirection === 'asc' ? 'selected' : '' }}>
+                                                ↑</option>
+                                            <option value="desc"
+                                                {{ $sortColumn === 'information' && $sortDirection === 'desc' ? 'selected' : '' }}>
+                                                ↓</option>
                                         </select>
                                     </div>
                                 </form>
@@ -178,8 +194,12 @@
                                             class="rounded border border-gray-300 text-xs pl-4 pr-6 py-1 focus:outline-none focus:ring-1.5 focus:ring-green-400 
                                                     bg-white cursor-pointer appearance-none [&::-ms-expand]:hidden">
                                             <option value="">⇅</option>
-                                            <option value="asc" {{ $sortColumn === 'qty' && $sortDirection === 'asc' ? 'selected' : '' }}>↑</option>
-                                            <option value="desc" {{ $sortColumn === 'qty' && $sortDirection === 'desc' ? 'selected' : '' }}>↓</option>
+                                            <option value="asc"
+                                                {{ $sortColumn === 'qty' && $sortDirection === 'asc' ? 'selected' : '' }}>
+                                                ↑</option>
+                                            <option value="desc"
+                                                {{ $sortColumn === 'qty' && $sortDirection === 'desc' ? 'selected' : '' }}>
+                                                ↓</option>
                                         </select>
                                     </div>
                                 </form>
@@ -203,8 +223,41 @@
                                             class="rounded border border-gray-300 text-xs pl-4 pr-6 py-1 focus:outline-none focus:ring-1.5 focus:ring-green-400 
                                                     bg-white cursor-pointer appearance-none [&::-ms-expand]:hidden">
                                             <option value="">⇅</option>
-                                            <option value="asc" {{ $sortColumn === 'producer' && $sortDirection === 'asc' ? 'selected' : '' }}>↑</option>
-                                            <option value="desc" {{ $sortColumn === 'producer' && $sortDirection === 'desc' ? 'selected' : '' }}>↓</option>
+                                            <option value="asc"
+                                                {{ $sortColumn === 'producer' && $sortDirection === 'asc' ? 'selected' : '' }}>
+                                                ↑</option>
+                                            <option value="desc"
+                                                {{ $sortColumn === 'producer' && $sortDirection === 'desc' ? 'selected' : '' }}>
+                                                ↓</option>
+                                        </select>
+                                    </div>
+                                </form>
+                            </div>
+                        </th>
+                        <th class="px-4 py-2 text-left text-gray-600 border border-gray-200">
+                            <div class="flex items-center justify-between">
+                                supplier
+                                <form method="GET" class="inline">
+                                    <input type="hidden" name="sort_column" value="suppliers">
+                                    <div class="relative inline-block">
+                                        <select name="sort_direction"
+                                            onchange="
+                                            if(this.value === '') { 
+                                                this.form.sort_column.value = ''; // kosongkan sort_column kalau ⇅
+                                            } else {
+                                                this.form.sort_column.value = 'suppliers'; // set sort_column kalau ↑/↓
+                                            }
+                                            this.form.submit();
+                                            "
+                                            class="rounded border border-gray-300 text-xs pl-4 pr-6 py-1 focus:outline-none focus:ring-1.5 focus:ring-green-400 
+                                                    bg-white cursor-pointer appearance-none [&::-ms-expand]:hidden">
+                                            <option value="">⇅</option>
+                                            <option value="asc"
+                                                {{ $sortColumn === 'suppliers' && $sortDirection === 'asc' ? 'selected' : '' }}>
+                                                ↑</option>
+                                            <option value="desc"
+                                                {{ $sortColumn === 'suppliers' && $sortDirection === 'desc' ? 'selected' : '' }}>
+                                                ↓</option>
                                         </select>
                                     </div>
                                 </form>
@@ -227,6 +280,7 @@
                             <td class="px-4 py-2 border border-gray-200">{{ $item->information }}</td>
                             <td class="px-4 py-2 border border-gray-200">{{ $item->qty }}</td>
                             <td class="px-4 py-2 border border-gray-200">{{ $item->producer }}</td>
+                            <td class="px-4 py-2 border border-gray-200">{{ $item->supplier->supplier_name ?? '-' }}</td>
                             <td class="px-4 py-2 border border-gray-200">
                                 <a href="{{ route('product-edit', $item->id) }}"
                                     class="px-2 text-blue-600 hover:text-blue-800">Edit</a>

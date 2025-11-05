@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Exports\ProductsExport;
 use Illuminate\Http\Request;
 use App\Models\Product;
+use App\Models\Supplier;
 use Maatwebsite\Excel\Facades\Excel;
 
 class ProductController extends Controller
@@ -14,7 +15,9 @@ class ProductController extends Controller
      */
     public function index(Request $request)
     {
-        $query = Product::query();
+        // $query = Product::query();
+        $query = Product::with('supplier');
+
 
         // Pencarian
         if ($request->has('search') && $request->search != '') {
@@ -26,7 +29,7 @@ class ProductController extends Controller
         $sortColumn = $request->get('sort_column');
         $sortDirection = $request->get('sort_direction', 'asc');
 
-        $allowedColumns = ['id', 'product_name', 'unit', 'type', 'information', 'qty', 'producer', 'created_at'];
+        $allowedColumns = ['id', 'product_name', 'unit', 'type', 'information', 'qty', 'producer', 'supplier', 'created_at'];
 
         if ($sortColumn && in_array($sortColumn, $allowedColumns)) {
             if (!in_array($sortDirection, ['asc', 'desc'])) {
@@ -45,15 +48,17 @@ class ProductController extends Controller
         }
 
         $data = $query->paginate(6)->appends($request->query());
+        // return $data;
 
-        return view('master-data.product-master.index-product', compact('data', 'sortColumn', 'sortDirection'));
+        return view('master-data.product-master.index-product', compact('data', 'sortColumn', 'sortDirection',));
     }
     /**
      * Show the form for creating a new resource.
      */
     public function create()
     {
-        return view("master-data.product-master.create-product");
+        $suppliers = Supplier::all();
+        return view("master-data.product-master.create-product", compact('suppliers'));
     }
 
     /**
@@ -69,7 +74,7 @@ class ProductController extends Controller
             'information' => 'nullable|string',
             'qty' => 'required|integer',
             'producer' => 'required|string|max:255',
-
+            'supplier_id' => 'required|exists:suppliers,id',
         ]);
 
         Product::create($validasi_data);
@@ -92,7 +97,8 @@ class ProductController extends Controller
     {
         //
         $product = Product::findOrFail($id);
-        return view('master-data.product-master.edit-product', compact('product'));
+        $suppliers = Supplier::all(); // ambil semua supplier
+        return view('master-data.product-master.edit-product', compact('product', 'suppliers'));
     }
 
     /**
@@ -107,7 +113,8 @@ class ProductController extends Controller
             'type' => 'required|string|max:255',
             'information' => 'nullable|string',
             'qty' => 'required|string|max:255',
-            'producer' => 'required|string|max:255'
+            'producer' => 'required|string|max:255',
+            'supplier_id' => 'required|exists:suppliers,id',
         ]);
 
         $product = Product::findOrFail($id);
@@ -118,6 +125,7 @@ class ProductController extends Controller
             'information' => $request->information,
             'qty' => $request->qty,
             'producer' => $request->producer,
+            'supplier_id' => $request->supplier_id,
         ]);
 
         return redirect()->back()->with('success','Product update successfully!');

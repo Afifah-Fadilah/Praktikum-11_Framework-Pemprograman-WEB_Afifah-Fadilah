@@ -17,6 +17,7 @@
             <p><strong>Information: </strong>{{ $product->information }}</p>
             <p><strong>Quantity: </strong>{{ $product->qty }}</p>
             <p><strong>Producer: </strong>{{ $product->producer }}</p>
+            <p><strong>Supplier: </strong>{{ $product->supplier->supplier_name ?? '-' }}</p>
         </div>
         </div>
     </div>
